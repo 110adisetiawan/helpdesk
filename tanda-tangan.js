@@ -31,7 +31,7 @@
   const IDLE = "Klik teks untuk menyalin";
 
   const tabOf = (id) => TABS.find((x) => x.id === id);
-  const signature = () => "~" + (desk.name.trim() || "[Nama Helpdesk]");
+  const signature = () => "> Helpdesk " + (desk.name.trim() || "[Nama Helpdesk]");
 
   /* ---------- Template Chat: pesan tanpa salam pembuka diberi nama di akhir ---------- */
   const originalFullText = window.fullText;
