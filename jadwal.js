@@ -110,8 +110,8 @@ const writeMsg = (e) => (e && e.code === "permission-denied")
 const style = el("style");
 style.id = "jadwal-style";
 style.textContent = Object.entries(SHIFT_STYLE).map(([k, [bg, fg]]) => `.sh-${k}{background:${bg};color:${fg}}`).join("") + `
-  :root{--j-cell:#F3F5F7;--j-cell-alt:#FFFFFF;--j-ink:#1F2933;--j-note:#3C4650;--j-border:#FFFFFF}
-  :root[data-theme="dark"]{--j-cell:#1E2A44;--j-cell-alt:#172033;--j-ink:#E4E9F2;--j-note:#B7C4DE;--j-border:#0E1524}
+  :root{--j-cell:#F3F5F7;--j-cell-alt:#FFFFFF;--j-ink:#1F2933;--j-note:#3C4650;--j-border:#FFFFFF;--j-hover:rgba(47,158,68,.18)}
+  :root[data-theme="dark"]{--j-cell:#1E2A44;--j-cell-alt:#172033;--j-ink:#E4E9F2;--j-note:#B7C4DE;--j-border:#0E1524;--j-hover:rgba(111,209,127,.20)}
   .jadwal-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin-bottom:12px}
   .jadwal-bar .field{min-width:150px}
   .jadwal-bar select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
@@ -132,6 +132,10 @@ style.textContent = Object.entries(SHIFT_STYLE).map(([k, [bg, fg]]) => `.sh-${k}
   .jadwal td.dy.sun{color:var(--no)}
   .jadwal tr.today td.dt,.jadwal tr.today td.dy{background:var(--brand-tint);color:var(--brand-dark)}
   .jadwal tr.today td.dt{box-shadow:inset 4px 0 0 var(--brand)}
+  @media (hover:hover){
+        .jadwal tbody tr:hover td.dt,.jadwal tbody tr:hover td.dy{box-shadow:inset 0 0 0 999px var(--j-hover)}
+        .jadwal tbody tr:hover td.dt{box-shadow:inset 4px 0 0 var(--brand),inset 0 0 0 999px var(--j-hover)}
+    }
   .jadwal td.sh{min-width:92px}
   .jadwal td.nt{min-width:200px;padding:0 10px;background:var(--j-cell);color:var(--j-note);font-weight:600;border-bottom:1px solid var(--line)}
   .jadwal td select{width:100%;height:36px;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;text-align:center;text-align-last:center;cursor:pointer}
